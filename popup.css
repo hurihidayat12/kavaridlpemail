@@ -1,0 +1,8 @@
+body{font-family:Inter,Arial,Helvetica,sans-serif;margin:0;padding:12px;background:linear-gradient(180deg,#071126,#07122b);color:#e6eef8}
+.wrap header{display:flex;align-items:center;gap:10px}
+.wrap header img{width:36px;height:36px;border-radius:6px}
+.wrap h1{font-size:16px;margin:0}
+main{margin-top:10px}
+label{display:block;margin:6px 0}
+button{margin-top:10px;padding:8px 12px;border-radius:8px;border:0;background:linear-gradient(90deg,#06b6d4,#7c3aed);color:white;font-weight:600;cursor:pointer}
+.note{font-size:12px;color:#9fb3d6;margin-top:10px}
