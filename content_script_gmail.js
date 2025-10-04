@@ -225,6 +225,10 @@
 
 })();
 
+function showPopup(hits) {
+  const data = encodeURIComponent(hits.join("|"));
+  chrome.runtime.sendMessage({action:"openPopup", hits: data});
+}
 
   // Modal UI
   function createModal(hits) {

@@ -1,22 +1,108 @@
-<!doctype html>
-<html>
+<!DOCTYPE html>
+<html lang="id">
 <head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>Kavari DLP - Gmail</title>
-  <link rel="stylesheet" href="popup.css"/>
+  <meta charset="UTF-8">
+  <title>DLP Alert</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      background: rgba(0,0,0,0.85);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      animation: fadeIn 0.4s ease;
+    }
+    .popup-box {
+      background: linear-gradient(135deg, #1a1a1a, #2c2c2c);
+      color: white;
+      border-radius: 16px;
+      padding: 25px 30px;
+      max-width: 420px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 0 25px rgba(255,0,0,0.6);
+      animation: popUp 0.4s ease;
+    }
+    .popup-box h2 {
+      margin: 0 0 10px;
+      color: #ff4d4d;
+    }
+    .popup-box p {
+      font-size: 15px;
+      margin-bottom: 15px;
+    }
+    .icon {
+      font-size: 60px;
+      margin-bottom: 15px;
+      color: #ff3333;
+    }
+    ul {
+      text-align: left;
+      background: #222;
+      padding: 10px 15px;
+      border-radius: 10px;
+      max-height: 150px;
+      overflow-y: auto;
+      font-size: 14px;
+    }
+    button {
+      margin: 15px 10px 0;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    #okBtn {
+      background: #ff3333;
+      color: white;
+    }
+    #okBtn:hover { background: #cc0000; }
+    #overrideBtn {
+      background: #555;
+      color: white;
+    }
+    #overrideBtn:hover { background: #333; }
+
+    @keyframes fadeIn { from {opacity:0} to {opacity:1} }
+    @keyframes popUp { from {transform:scale(0.8)} to {transform:scale(1)} }
+  </style>
 </head>
 <body>
-  <div class="wrap">
-    <header><img src="icons/icons.png" alt="logo"/><h1>Kavari DLP (Gmail)</h1></header>
-    <main>
-      <label><input type="checkbox" id="enabled"/> Aktifkan DLP</label>
-      <h2>Deteksi PII</h2>
-      <div id="patterns"></div>
-      <button id="save">Simpan</button>
-      <p class="note">Extension ini POC. Untuk enforcement di enterprise, gunakan mail gateway / Google Workspace DLP.</p>
-    </main>
+  <div class="popup-box">
+    <div class="icon">⚠️</div>
+    <h2>Pengiriman Diblokir</h2>
+    <p>Email ini mengandung <b>data sensitif</b> sesuai UU PDP 27/2022:</p>
+    <ul id="dlp-list"></ul>
+    <div>
+      <button id="okBtn">OK</button>
+      <button id="overrideBtn">Kirim Sekali</button>
+    </div>
   </div>
-<script src="popup.js"></script>
+
+  <script>
+    // Ambil data hasil scan dari query string
+    const params = new URLSearchParams(window.location.search);
+    const data = params.get("hits");
+    const list = document.getElementById("dlp-list");
+
+    if (data) {
+      const items = data.split("|");
+      items.forEach(i => {
+        const li = document.createElement("li");
+        li.textContent = i;
+        list.appendChild(li);
+      });
+    }
+
+    document.getElementById("okBtn").onclick = () => window.close();
+    document.getElementById("overrideBtn").onclick = () => {
+      chrome.runtime.sendMessage({action:"override"});
+      window.close();
+    };
+  </script>
 </body>
 </html>
